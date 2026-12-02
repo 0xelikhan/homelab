@@ -4,7 +4,8 @@ Nginx configuration static analyzer from Yandex. Catches misconfigurations befor
 
 | Item | Value |
 |---|---|
-| Install | `pip install gixy` |
+| Install | `pip install --break-system-packages gixy` |
+| Installed on | PVE host (v0.1.21) |
 | Source | https://github.com/yandex/gixy |
 | Run against | Any nginx reverse proxy in the lab |
 
@@ -31,3 +32,9 @@ gixy --format json /etc/nginx/nginx.conf
 | `web-01` | Wazuh proxies, misc | check `web-01` |
 
 Run gixy before any nginx config change is applied.
+
+## Gotchas
+
+| Issue | Fix |
+|---|---|
+| `NameError: SRE_FLAG_TEMPLATE` on Python 3.12+ | Comment out the `"t": SRE_FLAG_TEMPLATE` line in `/usr/local/lib/pythonX.Y/dist-packages/gixy/core/sre_parse/sre_parse.py` — already patched on PVE host |
