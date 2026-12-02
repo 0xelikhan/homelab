@@ -7,6 +7,7 @@ Linux/Unix security auditing tool. Run against each LXC container and VM to surf
 | Install | `apt install lynis` or download from cisofy.com |
 | Source | https://cisofy.com/lynis/ |
 | Cadence | On demand, or after major config changes |
+| Installed | PVE host (3.1.4), CT 120 Hermes (3.0.9), VM 128 (3.1.4 at `~/tools/lynis/lynis/`) |
 
 ## Use
 
@@ -25,10 +26,10 @@ Lynis writes results to `/var/log/lynis-report.dat` and prints a summary at the 
 
 ## Priority hosts
 
-| Host | Priority | Notes |
+| Host | Priority | Status |
 |---|---|---|
-| VM 128 (Whonix) | High | Runs live malware samples |
-| CT 120 (Hermes) | Medium | External network exposure |
-| `wazuh` | Medium | Processes all agent logs |
-| `cape` | Medium | Nested KVM, runs analysis guests |
-| `proxmox` host | High | Hypervisor |
+| VM 128 (Whonix) | High | Installed — `lynis` wrapper in `~/.local/bin/` |
+| CT 120 (Hermes) | Medium | Installed via apt |
+| `wazuh` (VM 101) | Medium | Pending — `apt install lynis` when booted |
+| `cape` (VM 117) | Medium | Pending — `apt install lynis` when booted |
+| Proxmox host | High | Installed via apt |

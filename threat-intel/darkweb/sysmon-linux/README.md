@@ -4,15 +4,18 @@ Microsoft Sysmon port for Linux. Logs process creation (EID 1), network connecti
 
 | Item | Value |
 |---|---|
-| Host | VM 128 (Whonix), user namespace |
+| Host | VM 128 (Whonix) |
 | Source | https://github.com/Sysinternals/SysmonForLinux |
 | Log destination | `/var/log/syslog`, or forward to Wazuh agent if installed |
+| Status | Not yet installed — requires root; Whonix tor-only apt needs manual setup |
 
 ## Install
 
+Whonix routes all apt through Tor. Run from the VM 128 console as root (or with sudo once available):
+
 ```bash
-# Debian/Ubuntu
-wget -q https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb
+# add Microsoft apt repo (requires root)
+wget -q https://packages.microsoft.com/config/debian/12/packages-microsoft-prod.deb
 dpkg -i packages-microsoft-prod.deb
 apt-get update && apt-get install -y sysinternalsuite
 ```
